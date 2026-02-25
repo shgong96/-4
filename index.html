@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>검측요청서</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="title">검측요청서 생성기</div>
+      <div class="subtitle">GitHub Pages · 층 범위 입력 → 층별 문서 생성 → PDF 저장</div>
+    </div>
+    <div class="actions">
+      <button id="btnBuildBatch" class="btn">층별 문서 생성</button>
+      <button id="btnResetCounter" class="btn btn-ghost" title="(내부) 일련번호 카운터 초기화">일련번호 초기화</button>
+      <button id="btnPrint" class="btn btn-primary">PDF 저장(인쇄)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card no-print">
+      <h2>입력</h2>
+      <div class="grid">
+        <label class="field">
+          <span>일시(요청일자)</span>
+          <input id="reqDate" type="date" />
+        </label>
+
+        <label class="field">
+          <span>공종</span>
+          <input id="trade" type="text" placeholder="예: 철근콘크리트공사" />
+        </label>
+
+        <label class="field">
+          <span>동</span>
+          <input id="building" type="text" placeholder="예: 302" />
+          <small>숫자만 입력 (표기는 '302동')</small>
+        </label>
+
+        <label class="field">
+          <span>호</span>
+          <input id="unit" type="text" placeholder="예: 13" />
+          <small>숫자만 입력 (표기는 '13호')</small>
+        </label>
+
+        <label class="field">
+          <span>층 범위</span>
+          <input id="floorRange" type="text" placeholder="예: 1~20 또는 1-20 또는 1,3,5" />
+          <small>지원: 1~20 / 1-20 / 1,3,5</small>
+        </label>
+
+        <label class="field">
+          <span>받음(총괄감리원)</span>
+          <input id="receiver" type="text" placeholder="예: 총괄감리원" />
+        </label>
+
+        <label class="field">
+          <span>현장대리인(시공사)</span>
+          <input id="siteRep" type="text" placeholder="예: 유종현" />
+        </label>
+
+        <label class="field">
+          <span>검측부위(층과 합쳐 표기)</span>
+          <input id="part" type="text" placeholder="예: 바닥 먹매김" />
+        </label>
+
+        <label class="field field-wide">
+          <span>검측사항</span>
+          <textarea id="inspectItem" rows="3" placeholder="예: 바닥 먹매김 검측"></textarea>
+        </label>
+
+        <label class="field field-wide">
+          <span>비고(붙임)</span>
+          <textarea id="remarks" rows="2" placeholder="예: 시공자의 검측 체크리스트, 시공자의 도면, 공사 참여자 실명부"></textarea>
+        </label>
+
+        <label class="field">
+          <span>검측자(결과통보)</span>
+          <input id="inspectorName" type="text" placeholder="예: 최종식" />
+        </label>
+
+        <label class="field">
+          <span>검측일시(결과통보)</span>
+          <input id="inspectDate" type="date" />
+        </label>
+
+        <label class="field field-wide">
+          <span>검측결과(결과통보)</span>
+          <textarea id="inspectResult" rows="3" placeholder="예: 적합 / 시정 후 재검측 등"></textarea>
+        </label>
+
+        <label class="field">
+          <span>총괄감리원(결과통보)</span>
+          <input id="chiefInspector" type="text" placeholder="예: 한만종" />
+        </label>
+      </div>
+
+      <div class="hint">
+        1) 층 범위를 입력하고 <b>층별 문서 생성</b>을 누르면 1층~N층 문서가 여러 장 생성돼.<br/>
+        2) 그 다음 <b>PDF 저장(인쇄)</b> → <b>대상: PDF로 저장</b>을 선택하면 여러 페이지 PDF로 저장돼.
+      </div>
+    </section>
+
+    <section id="batch"></section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
